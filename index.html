@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Биткоин — цифровая валюта</title>
+<style>
+:root{--bg:#0b0d12;--panel:#151922;--gold:#f2a900;--muted:#a8b0bf;--white:#f7f8fb}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 85% 12%,#5a3b0750,transparent 34%),radial-gradient(ellipse at 8% 90%,#30220b55,transparent 35%);pointer-events:none}
+.deck{height:100%;position:relative}.slide{display:none;position:absolute;inset:0;padding:7vh 7vw 10vh;overflow:auto;animation:fade .3s ease}.slide.active{display:flex;flex-direction:column;justify-content:center}
+@keyframes fade{from{opacity:.15;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.5rem,6.5vw,5.8rem);line-height:1.08;text-align:center;letter-spacing:-.04em}
+h2{font-size:clamp(1.8rem,4vw,3.5rem);color:var(--gold);margin:0 0 6vh;padding-left:18px;border-left:5px solid var(--gold)}
+h3{font-size:clamp(1.15rem,2vw,1.7rem);margin-bottom:12px}
+p{font-size:clamp(1rem,1.8vw,1.4rem);line-height:1.6;color:var(--muted)}
+.gold{color:var(--gold)}.subtitle{text-align:center;color:#a6adba;font-size:clamp(1rem,1.8vw,1.35rem)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(145deg,#191e28,#12161e);border:1px solid #373022;border-radius:22px;padding:25px;min-height:180px}
+.card .ico{font-size:2.4rem;color:var(--gold);margin-bottom:14px}.card h3{text-align:center}.card p{text-align:center;margin:0}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center}
+.visual{position:relative;overflow:hidden;border:1px solid #8e671d;border-radius:24px;min-height:290px;background:linear-gradient(145deg,#30230b,#171a20 60%,#3b2b0b);display:flex;align-items:center;justify-content:center;font-size:clamp(5rem,13vw,10rem);color:var(--gold);text-shadow:0 8px 35px #f2a90055}
+.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:.78}.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#090b10aa,transparent 58%,#f2a90022);pointer-events:none}.pill{display:inline-block;border:1px solid #70531a;border-radius:30px;padding:9px 16px;color:#f5c45c;margin:5px;font-size:.95rem}
+.list{display:grid;gap:15px}.item{display:flex;gap:16px;align-items:flex-start;background:#151a22;border:1px solid #2c3038;padding:17px 20px;border-radius:16px}.item b{color:var(--gold);font-size:1.35rem;min-width:32px}.item p{margin:0}
+.flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:5vh 0}.step{background:#1b2029;border:1px solid #80601d;border-radius:16px;padding:20px;text-align:center;min-width:135px}.arrow{font-size:1.8rem;color:var(--gold)}
+.big{font-size:clamp(3.2rem,8vw,7rem);color:var(--gold);font-weight:800;text-align:center}.center{text-align:center}
+.footer{position:fixed;bottom:18px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:15px;color:#87909e;font-size:13px;z-index:5}
+.dots{display:flex;gap:6px}.dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#59606a}.dots button.on{background:var(--gold);box-shadow:0 0 9px var(--gold)}
+.nav{position:fixed;right:22px;bottom:10px;display:flex;gap:8px;z-index:6}.nav button{background:#191e27;color:white;border:1px solid #5b4926;border-radius:50%;width:40px;height:40px;font-size:21px;cursor:pointer}.nav button:hover{color:var(--gold);border-color:var(--gold)}
+.progress{position:fixed;bottom:0;left:0;height:4px;background:var(--gold);width:0;z-index:8;transition:width .2s}
+@media(max-width:720px){.slide{padding:7vh 6vw 13vh}h2{margin-bottom:4vh}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:16px;min-height:150px}.split{grid-template-columns:1fr}.visual{min-height:160px}.item{padding:13px}.nav{right:10px}.footer{bottom:15px}}
+</style>
+</head>
+<body>
+<main class="deck">
+<section class="slide active">
+ <div class="visual" style="width:clamp(120px,20vw,210px);height:clamp(120px,20vw,210px);min-height:0;border-radius:50%;margin:0 auto 4vh"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bitcoin%20BTC%20golden%20coin%20with%20the%20symbol.jpg" alt="Иллюстрация: coin" loading="lazy" referrerpolicy="no-referrer"></div>
+ <h1>БИТКОИН:<br><span class="gold">ЦИФРОВАЯ ВАЛЮТА</span></h1>
+</section>
+<section class="slide">
+ <h2>Введение</h2>
+ <div class="split">
+  <div><p>В 2008 году под именем Сатоши Накамото был опубликован документ White Paper — описание системы электронных денег, работающей без единого управляющего центра.</p><p>В 2009 году сеть Bitcoin начала работу и открыла новую страницу в истории цифровых финансов.</p></div>
+  <div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bitcoin%20and%20Blockchain.jpg" alt="Иллюстрация: blockchain" loading="lazy" referrerpolicy="no-referrer"></div>
+ </div>
+</section>
+<section class="slide">
+ <h2>Цель проекта</h2>
+ <div class="center">
+  <div class="big">?</div>
+  <h3 style="font-size:clamp(1.4rem,3vw,2.4rem)">Можно ли считать Bitcoin валютой будущего?</h3>
+  <p>Выяснить, является ли биткоин перспективным финансовым инструментом или временным технологическим экспериментом.</p>
+ </div>
+</section>
+<section class="slide">
+ <h2>Что такое криптовалюта?</h2>
+ <div class="grid two">
+  <article class="card"><div class="ico">⌁</div><h3>Цифровая форма</h3><p>Существует в электронном виде и не имеет физической формы, как банкноты или монеты.</p></article>
+  <article class="card"><div class="ico">▦</div><h3>Блокчейн</h3><p>Использует криптографию и распределённую базу данных для записи и проверки операций.</p></article>
+ </div>
+ <p class="subtitle" style="margin-top:4vh">Криптовалюты не обязательно выпускаются государством или центральным банком.</p>
+</section>
+<section class="slide">
+ <h2>Что такое биткоин?</h2>
+ <div class="split">
+  <div><p><b class="gold">Bitcoin (BTC)</b> — первая широко известная децентрализованная криптовалюта. Сеть запущена в 2009 году.</p><p>Биткоин позволяет переводить ценность напрямую между участниками сети. Его также часто называют «цифровым золотом».</p><span class="pill">BTC</span><span class="pill">P2P-переводы</span><span class="pill">Децентрализация</span></div>
+  <div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bitcoin%20BTC%20golden%20coin%20with%20the%20symbol.jpg" alt="Иллюстрация: coin" loading="lazy" referrerpolicy="no-referrer"></div>
+ </div>
+</section>
+<section class="slide">
+ <h2>Особенности биткоина</h2>
+ <div class="grid">
+  <article class="card"><div class="ico">🌐</div><h3>Децентрализация</h3><p>Нет единого банка, управляющего сетью.</p></article>
+  <article class="card"><div class="ico">21M</div><h3>Ограниченная эмиссия</h3><p>Протокол ограничивает выпуск 21 миллионом BTC.</p></article>
+  <article class="card"><div class="ico">🔎</div><h3>Публичность</h3><p>Записи транзакций доступны для проверки.</p></article>
+  <article class="card"><div class="ico">🌍</div><h3>Глобальность</h3><p>Сеть доступна через интернет по всему миру.</p></article>
+  <article class="card"><div class="ico">↗</div><h3>Волатильность</h3><p>Рыночная цена может резко меняться.</p></article>
+  <article class="card"><div class="ico">↯</div><h3>Необратимость</h3><p>Подтверждённый перевод обычно нельзя отменить.</p></article>
+ </div>
+</section>
+<section class="slide">
+ <h2>Как работает блокчейн?</h2>
+ <p>Блокчейн — распределённый реестр. Транзакции собираются в блоки, а каждый новый блок криптографически связан с предыдущим.</p>
+ <div class="flow">
+  <div class="step"><div class="gold">01</div><b>Перевод</b><p>Создаётся транзакция</p></div><div class="arrow">→</div>
+  <div class="step"><div class="gold">02</div><b>Проверка</b><p>Узлы проверяют данные</p></div><div class="arrow">→</div>
+  <div class="step"><div class="gold">03</div><b>Блок</b><p>Майнеры формируют блок</p></div><div class="arrow">→</div>
+  <div class="step"><div class="gold">04</div><b>Запись</b><p>Блок добавляется в цепочку</p></div>
+ </div>
+ <p class="subtitle">Копии реестра поддерживаются множеством независимых участников сети.</p>
+</section>
+<section class="slide">
+ <h2>Биткоин-кошелёк</h2>
+ <div class="split">
+  <div><p>Кошелёк хранит не сами монеты, а криптографические ключи, с помощью которых владелец получает доступ к средствам в блокчейне.</p><div class="list">
+   <div class="item"><b>01</b><p><strong>Программный</strong><br>Приложение на телефоне или компьютере.</p></div>
+   <div class="item"><b>02</b><p><strong>Аппаратный</strong><br>Отдельное устройство для хранения ключей.</p></div>
+   <div class="item"><b>03</b><p><strong>Бумажный</strong><br>Записанные или распечатанные ключи/резервные данные.</p></div>
+  </div></div>
+  <div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bitcoin%20Wallet.png" alt="Иллюстрация: wallet" loading="lazy" referrerpolicy="no-referrer"></div>
+ </div>
+ <p class="subtitle">Потеря секретных ключей или seed-фразы может привести к потере доступа к средствам.</p>
+</section>
+<section class="slide">
+ <h2>Как получить биткоины?</h2>
+ <div class="grid two">
+  <article class="card"><div class="ico">⇄</div><h3>Покупка</h3><p>Приобрести BTC на доступной и законной площадке обмена.</p></article>
+  <article class="card"><div class="ico">₿</div><h3>Оплата</h3><p>Получить биткоины за товары или оказанные услуги.</p></article>
+  <article class="card"><div class="ico">⚙</div><h3>Майнинг</h3><p>Участвовать в подтверждении блоков и получать вознаграждение.</p></article>
+  <article class="card"><div class="ico">↔</div><h3>Обмен</h3><p>Обменять другую криптовалюту через сервис или P2P-площадку.</p></article>
+ </div>
+ <p class="subtitle">Любые операции связаны с рисками, комиссиями и требованиями законодательства.</p>
+</section>
+<section class="slide">
+ <h2>Биткоин-майнинг</h2>
+ <div class="split">
+  <div><p>Майнинг — процесс, в котором специализированные устройства выполняют вычисления для участия в создании новых блоков и защиты сети.</p><p>Майнеры могут получать вознаграждение за найденный блок и комиссии транзакций.</p><p>Сегодня для конкурентного майнинга обычно применяются ASIC-устройства. Важны стоимость электричества и оборудования.</p></div>
+  <div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bitcoin%20mining%20farm.jpg" alt="Иллюстрация: mining" loading="lazy" referrerpolicy="no-referrer"></div>
+ </div>
+</section>
+<section class="slide">
+ <h2>Биткоин-краны</h2>
+ <div class="split">
+  <div><p>Краны — сайты или сервисы, которые выдают небольшие суммы криптовалюты за простые действия: решение капчи, просмотр рекламы или выполнение заданий.</p><p>Вознаграждение обычно очень маленькое. Такие сервисы могут быть способом познакомиться с криптовалютными переводами, но среди них встречаются мошеннические сайты.</p></div>
+  <div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bitcoin%20currency%20stack.jpg" alt="Иллюстрация: stack" loading="lazy" referrerpolicy="no-referrer"></div>
+ </div>
+</section>
+<section class="slide">
+ <h2>Недостатки и риски</h2>
+ <div class="list">
+  <div class="item"><b>01</b><p><strong>Волатильность</strong><br>Цена биткоина может сильно колебаться.</p></div>
+  <div class="item"><b>02</b><p><strong>Скорость и комиссии</strong><br>Подтверждение зависит от загрузки сети и размера комиссии.</p></div>
+  <div class="item"><b>03</b><p><strong>Публичность операций</strong><br>Транзакции видны в блокчейне; биткоин не является полностью анонимным.</p></div>
+  <div class="item"><b>04</b><p><strong>Энергопотребление</strong><br>Майнинг Proof of Work требует значительных вычислительных ресурсов.</p></div>
+  <div class="item"><b>05</b><p><strong>Ответственность пользователя</strong><br>Ошибочный адрес и утрата ключей могут привести к безвозвратной потере средств.</p></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="center">
+  <div class="big">₿</div>
+  <h1 class="gold">СПАСИБО<br>ЗА ВНИМАНИЕ!</h1>
+  <p class="subtitle">Биткоин — технология с большими возможностями и серьёзными рисками.</p>
+ </div>
+</section>
+</main>
+<div class="footer"><span id="counter">1 / 13</span><div class="dots" id="dots"></div></div>
+<div class="nav"><button id="prev" aria-label="Назад">‹</button><button id="next" aria-label="Вперёд">›</button></div>
+<div class="progress" id="progress"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');let current=0;
+slides.forEach((_,i)=>{let b=document.createElement('button');b.title='Слайд '+(i+1);b.onclick=()=>show(i);dots.appendChild(b)});
+function show(i){current=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===current));[...dots.children].forEach((d,n)=>d.classList.toggle('on',n===current));document.getElementById('counter').textContent=(current+1)+' / '+slides.length;document.getElementById('progress').style.width=((current+1)/slides.length*100)+'%'}
+document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});
+let x=0;document.addEventListener('touchstart',e=>x=e.changedTouches[0].screenX,{passive:true});document.addEventListener('touchend',e=>{let d=e.changedTouches[0].screenX-x;if(Math.abs(d)>60)show(current+(d<0?1:-1))},{passive:true});show(0);
+</script>
+<!-- Иллюстрации: Wikimedia Commons, разделы Bitcoin / Bitcoin mining / Physical Bitcoins. -->
+</body></html>
